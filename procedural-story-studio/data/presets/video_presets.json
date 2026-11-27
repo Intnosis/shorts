@@ -1,0 +1,5 @@
+{
+  "draft":   {"short_side": 360,  "fps": 12, "samples": 8},
+  "preview": {"short_side": 720,  "fps": 24, "samples": 16},
+  "final":   {"short_side": 1080, "fps": 30, "samples": 32}
+}

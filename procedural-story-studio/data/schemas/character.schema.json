@@ -1,0 +1,232 @@
+{
+  "$defs": {
+    "Appearance": {
+      "properties": {
+        "skin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Skin",
+          "type": "array"
+        },
+        "hair": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Hair",
+          "type": "array"
+        },
+        "shirt": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shirt",
+          "type": "array"
+        },
+        "pants": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pants",
+          "type": "array"
+        },
+        "shoes": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shoes",
+          "type": "array"
+        },
+        "hair_style": {
+          "default": "flat",
+          "enum": [
+            "flat",
+            "spiky",
+            "long",
+            "cap",
+            "bun"
+          ],
+          "title": "Hair Style",
+          "type": "string"
+        },
+        "accessory": {
+          "default": "none",
+          "enum": [
+            "none",
+            "glasses",
+            "backpack",
+            "tie",
+            "bow"
+          ],
+          "title": "Accessory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "skin",
+        "hair",
+        "shirt",
+        "pants",
+        "shoes"
+      ],
+      "title": "Appearance",
+      "type": "object"
+    },
+    "BodyDimensions": {
+      "properties": {
+        "height": {
+          "default": 1.8,
+          "exclusiveMaximum": 3.0,
+          "exclusiveMinimum": 0.8,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "default": 1.0,
+          "exclusiveMaximum": 1.6,
+          "exclusiveMinimum": 0.6,
+          "title": "Width",
+          "type": "number"
+        }
+      },
+      "title": "BodyDimensions",
+      "type": "object"
+    },
+    "VoiceProfile": {
+      "properties": {
+        "espeak_voice": {
+          "default": "en-us",
+          "title": "Espeak Voice",
+          "type": "string"
+        },
+        "pitch": {
+          "default": 50,
+          "maximum": 99,
+          "minimum": 0,
+          "title": "Pitch",
+          "type": "integer"
+        },
+        "speed": {
+          "default": 160,
+          "maximum": 300,
+          "minimum": 80,
+          "title": "Speed",
+          "type": "integer"
+        },
+        "piper_model": {
+          "default": "",
+          "title": "Piper Model",
+          "type": "string"
+        },
+        "piper_speed": {
+          "default": 1.0,
+          "exclusiveMaximum": 2.5,
+          "exclusiveMinimum": 0.4,
+          "title": "Piper Speed",
+          "type": "number"
+        }
+      },
+      "title": "VoiceProfile",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "character_id": {
+      "title": "Character Id",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 30,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "role": {
+      "title": "Role",
+      "type": "string"
+    },
+    "appearance": {
+      "$ref": "#/$defs/Appearance"
+    },
+    "body": {
+      "$ref": "#/$defs/BodyDimensions",
+      "default": {
+        "height": 1.8,
+        "width": 1.0
+      }
+    },
+    "voice": {
+      "$ref": "#/$defs/VoiceProfile",
+      "default": {
+        "espeak_voice": "en-us",
+        "pitch": 50,
+        "speed": 160,
+        "piper_model": "",
+        "piper_speed": 1.0
+      }
+    },
+    "personality": {
+      "default": "friendly",
+      "title": "Personality",
+      "type": "string"
+    }
+  },
+  "required": [
+    "character_id",
+    "name",
+    "role",
+    "appearance"
+  ],
+  "title": "Character",
+  "type": "object"
+}

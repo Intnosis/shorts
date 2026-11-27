@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "procedural-story-studio"
+version = "0.1.0"
+description = "Local-first procedural 3D story video generator"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pydantic>=2.6",
+  "pillow>=10.1",
+  "soundfile>=0.12",
+  "platformdirs>=4",
+  "psutil>=5.9",
+  "loguru>=0.7",
+]
+
+[project.optional-dependencies]
+gui = ["PySide6>=6.6"]
+piper = ["piper-tts>=1.2"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+build = ["pyinstaller>=6"]
+
+[project.scripts]
+pss = "app.cli:main"
+pss-gui = "app.application:run"
+
+[tool.setuptools.packages.find]
+include = ["app*", "core*", "engine*", "blender_scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

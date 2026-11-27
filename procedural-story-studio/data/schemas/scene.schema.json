@@ -1,0 +1,159 @@
+{
+  "$defs": {
+    "Action": {
+      "properties": {
+        "animation_id": {
+          "title": "Animation Id",
+          "type": "string"
+        },
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "start": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "End",
+          "type": "number"
+        },
+        "emotion": {
+          "default": "neutral",
+          "title": "Emotion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_id",
+        "action_type"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "DialogueLine": {
+      "properties": {
+        "speaker_id": {
+          "title": "Speaker Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker_id",
+        "text"
+      ],
+      "title": "DialogueLine",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "scene_id": {
+      "title": "Scene Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "location": {
+      "title": "Location",
+      "type": "string"
+    },
+    "duration": {
+      "exclusiveMinimum": 0,
+      "maximum": 60,
+      "title": "Duration",
+      "type": "number"
+    },
+    "characters": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Characters",
+      "type": "array"
+    },
+    "actions": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "title": "Actions",
+      "type": "array"
+    },
+    "dialogue": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/DialogueLine"
+      },
+      "title": "Dialogue",
+      "type": "array"
+    },
+    "shot": {
+      "default": "medium",
+      "title": "Shot",
+      "type": "string"
+    },
+    "time_of_day": {
+      "default": "day",
+      "enum": [
+        "day",
+        "evening",
+        "night"
+      ],
+      "title": "Time Of Day",
+      "type": "string"
+    },
+    "sound_effects": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Sound Effects",
+      "type": "array"
+    },
+    "mood": {
+      "default": "calm",
+      "enum": [
+        "calm",
+        "happy",
+        "sad",
+        "tense",
+        "triumphant"
+      ],
+      "title": "Mood",
+      "type": "string"
+    },
+    "seed": {
+      "default": 0,
+      "title": "Seed",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "scene_id",
+    "title",
+    "location",
+    "duration",
+    "characters"
+  ],
+  "title": "Scene",
+  "type": "object"
+}

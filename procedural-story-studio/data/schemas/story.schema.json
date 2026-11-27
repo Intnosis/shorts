@@ -1,0 +1,505 @@
+{
+  "$defs": {
+    "Action": {
+      "properties": {
+        "animation_id": {
+          "title": "Animation Id",
+          "type": "string"
+        },
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "start": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Start",
+          "type": "number"
+        },
+        "end": {
+          "default": 1.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "End",
+          "type": "number"
+        },
+        "emotion": {
+          "default": "neutral",
+          "title": "Emotion",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_id",
+        "action_type"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Appearance": {
+      "properties": {
+        "skin": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Skin",
+          "type": "array"
+        },
+        "hair": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Hair",
+          "type": "array"
+        },
+        "shirt": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shirt",
+          "type": "array"
+        },
+        "pants": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Pants",
+          "type": "array"
+        },
+        "shoes": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Shoes",
+          "type": "array"
+        },
+        "hair_style": {
+          "default": "flat",
+          "enum": [
+            "flat",
+            "spiky",
+            "long",
+            "cap",
+            "bun"
+          ],
+          "title": "Hair Style",
+          "type": "string"
+        },
+        "accessory": {
+          "default": "none",
+          "enum": [
+            "none",
+            "glasses",
+            "backpack",
+            "tie",
+            "bow"
+          ],
+          "title": "Accessory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "skin",
+        "hair",
+        "shirt",
+        "pants",
+        "shoes"
+      ],
+      "title": "Appearance",
+      "type": "object"
+    },
+    "BodyDimensions": {
+      "properties": {
+        "height": {
+          "default": 1.8,
+          "exclusiveMaximum": 3.0,
+          "exclusiveMinimum": 0.8,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "default": 1.0,
+          "exclusiveMaximum": 1.6,
+          "exclusiveMinimum": 0.6,
+          "title": "Width",
+          "type": "number"
+        }
+      },
+      "title": "BodyDimensions",
+      "type": "object"
+    },
+    "Character": {
+      "properties": {
+        "character_id": {
+          "title": "Character Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 30,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "appearance": {
+          "$ref": "#/$defs/Appearance"
+        },
+        "body": {
+          "$ref": "#/$defs/BodyDimensions",
+          "default": {
+            "height": 1.8,
+            "width": 1.0
+          }
+        },
+        "voice": {
+          "$ref": "#/$defs/VoiceProfile",
+          "default": {
+            "espeak_voice": "en-us",
+            "pitch": 50,
+            "speed": 160,
+            "piper_model": "",
+            "piper_speed": 1.0
+          }
+        },
+        "personality": {
+          "default": "friendly",
+          "title": "Personality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "character_id",
+        "name",
+        "role",
+        "appearance"
+      ],
+      "title": "Character",
+      "type": "object"
+    },
+    "DialogueLine": {
+      "properties": {
+        "speaker_id": {
+          "title": "Speaker Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "speaker_id",
+        "text"
+      ],
+      "title": "DialogueLine",
+      "type": "object"
+    },
+    "OutputSettings": {
+      "properties": {
+        "orientation": {
+          "default": "vertical",
+          "enum": [
+            "vertical",
+            "landscape"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "subtitles": {
+          "default": true,
+          "title": "Subtitles",
+          "type": "boolean"
+        },
+        "voice": {
+          "default": true,
+          "title": "Voice",
+          "type": "boolean"
+        },
+        "sound_effects": {
+          "default": true,
+          "title": "Sound Effects",
+          "type": "boolean"
+        },
+        "music": {
+          "default": true,
+          "title": "Music",
+          "type": "boolean"
+        }
+      },
+      "title": "OutputSettings",
+      "type": "object"
+    },
+    "Scene": {
+      "properties": {
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "location": {
+          "title": "Location",
+          "type": "string"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "maximum": 60,
+          "title": "Duration",
+          "type": "number"
+        },
+        "characters": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Characters",
+          "type": "array"
+        },
+        "actions": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "dialogue": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/DialogueLine"
+          },
+          "title": "Dialogue",
+          "type": "array"
+        },
+        "shot": {
+          "default": "medium",
+          "title": "Shot",
+          "type": "string"
+        },
+        "time_of_day": {
+          "default": "day",
+          "enum": [
+            "day",
+            "evening",
+            "night"
+          ],
+          "title": "Time Of Day",
+          "type": "string"
+        },
+        "sound_effects": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sound Effects",
+          "type": "array"
+        },
+        "mood": {
+          "default": "calm",
+          "enum": [
+            "calm",
+            "happy",
+            "sad",
+            "tense",
+            "triumphant"
+          ],
+          "title": "Mood",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "scene_id",
+        "title",
+        "location",
+        "duration",
+        "characters"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "VoiceProfile": {
+      "properties": {
+        "espeak_voice": {
+          "default": "en-us",
+          "title": "Espeak Voice",
+          "type": "string"
+        },
+        "pitch": {
+          "default": 50,
+          "maximum": 99,
+          "minimum": 0,
+          "title": "Pitch",
+          "type": "integer"
+        },
+        "speed": {
+          "default": 160,
+          "maximum": 300,
+          "minimum": 80,
+          "title": "Speed",
+          "type": "integer"
+        },
+        "piper_model": {
+          "default": "",
+          "title": "Piper Model",
+          "type": "string"
+        },
+        "piper_speed": {
+          "default": 1.0,
+          "exclusiveMaximum": 2.5,
+          "exclusiveMinimum": 0.4,
+          "title": "Piper Speed",
+          "type": "number"
+        }
+      },
+      "title": "VoiceProfile",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "story_id": {
+      "title": "Story Id",
+      "type": "string"
+    },
+    "title": {
+      "title": "Title",
+      "type": "string"
+    },
+    "prompt": {
+      "title": "Prompt",
+      "type": "string"
+    },
+    "genre": {
+      "title": "Genre",
+      "type": "string"
+    },
+    "pattern": {
+      "title": "Pattern",
+      "type": "string"
+    },
+    "duration": {
+      "maximum": 60,
+      "minimum": 15,
+      "title": "Duration",
+      "type": "integer"
+    },
+    "characters": {
+      "items": {
+        "$ref": "#/$defs/Character"
+      },
+      "minItems": 1,
+      "title": "Characters",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "output": {
+      "$ref": "#/$defs/OutputSettings",
+      "default": {
+        "orientation": "vertical",
+        "subtitles": true,
+        "voice": true,
+        "sound_effects": true,
+        "music": true
+      }
+    },
+    "random_seed": {
+      "title": "Random Seed",
+      "type": "integer"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "story_id",
+    "title",
+    "prompt",
+    "genre",
+    "pattern",
+    "duration",
+    "characters",
+    "scenes",
+    "random_seed"
+  ],
+  "title": "Story",
+  "type": "object"
+}
